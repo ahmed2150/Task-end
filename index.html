@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة بحثية | سلمي محمود محمد طعيمه</title>
+
+    <style>
+        /* ====== إعدادات عامة ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+            background-color: #faf8f5;
+            color: #2c2c2c;
+            line-height: 1.9;
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        body.dark-mode {
+            background-color: #1a1a24;
+            color: #e8e8e8;
+        }
+
+        body.dark-mode .section {
+            background-color: #262632;
+            color: #e8e8e8;
+        }
+
+        body.dark-mode .info-card,
+        body.dark-mode .topic-box {
+            background-color: #2e2e3d;
+            color: #e8e8e8;
+        }
+
+        /* ====== شريط علوي ====== */
+        .top-bar {
+            background-color: #6b4226;
+            color: #faf8f5;
+            padding: 14px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .brand {
+            font-size: 1.3rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .menu a {
+            color: #f5e6d3;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .menu a:hover {
+            background-color: #d4a373;
+            color: #3d2817;
+        }
+
+        /* ====== رأس الصفحة ====== */
+        .page-header {
+            background: linear-gradient(120deg, #6b4226, #d4a373);
+            color: #fff;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .page-header h1 {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .page-header .subtitle {
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .welcome-btn {
+            background-color: #faf8f5;
+            color: #6b4226;
+            border: 2px solid #faf8f5;
+            padding: 13px 32px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .welcome-btn:hover {
+            background-color: transparent;
+            color: #faf8f5;
+            transform: scale(1.05);
+        }
+
+        .welcome-text {
+            margin-top: 22px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff8e7;
+            min-height: 24px;
+        }
+
+        /* ====== الأقسام ====== */
+        .section {
+            background-color: #ffffff;
+            margin: 35px auto;
+            padding: 35px 45px;
+            max-width: 900px;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(107, 66, 38, 0.1);
+            transition: background-color 0.4s;
+        }
+
+        .section h2 {
+            color: #6b4226;
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px dashed #d4a373;
+            display: inline-block;
+        }
+
+        body.dark-mode .section h2 {
+            color: #e6b987;
+        }
+
+        .section p {
+            font-size: 1.05rem;
+            text-align: justify;
+            margin-bottom: 14px;
+        }
+
+        /* ====== بطاقة البيانات ====== */
+        .profile {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #fdf6ec, #f5e6d3);
+            border: 2px solid #d4a373;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 22px rgba(212, 163, 115, 0.35);
+        }
+
+        .info-card .title {
+            font-size: 0.9rem;
+            color: #8a5a3b;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .info-card .value {
+            font-size: 1.05rem;
+            color: #3d2817;
+            font-weight: bold;
+            word-break: break-word;
+        }
+
+        body.dark-mode .info-card .title {
+            color: #d4a373;
+        }
+
+        body.dark-mode .info-card .value {
+            color: #f5e6d3;
+        }
+
+        /* ====== صندوق المحتوى ====== */
+        .topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .topic-box {
+            background-color: #fdf6ec;
+            border-top: 5px solid #6b4226;
+            border-radius: 12px;
+            padding: 22px;
+            transition: transform 0.3s;
+        }
+
+        .topic-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .topic-box h3 {
+            color: #6b4226;
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        body.dark-mode .topic-box h3 {
+            color: #e6b987;
+        }
+
+        /* ====== الجدول ====== */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 22px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(107, 66, 38, 0.12);
+        }
+
+        .info-table th,
+        .info-table td {
+            padding: 14px 18px;
+            text-align: right;
+            border-bottom: 1px solid #eadfce;
+        }
+
+        .info-table thead {
+            background-color: #6b4226;
+            color: #faf8f5;
+        }
+
+        .info-table tbody tr:nth-child(even) {
+            background-color: #fdf6ec;
+        }
+
+        body.dark-mode .info-table tbody tr:nth-child(even) {
+            background-color: #33334d;
+        }
+
+        body.dark-mode .info-table td {
+            border-bottom-color: #444;
+        }
+
+        /* ====== زر ثانوي ====== */
+        .theme-btn {
+            background-color: #6b4226;
+            color: #faf8f5;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 18px;
+            transition: background-color 0.3s, transform 0.2s;
+            font-family: inherit;
+        }
+
+        .theme-btn:hover {
+            background-color: #d4a373;
+            color: #3d2817;
+            transform: scale(1.05);
+        }
+
+        /* ====== التذييل ====== */
+        .page-footer {
+            background-color: #6b4226;
+            color: #faf8f5;
+            text-align: center;
+            padding: 22px;
+            margin-top: 45px;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ====== استجابة للجوال ====== */
+        @media (max-width: 600px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px;
+            }
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+            .section {
+                padding: 22px;
+                margin: 22px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط علوي -->
+    <nav class="top-bar">
+        <div class="brand">البحث العلمي</div>
+        <ul class="menu">
+            <li><a href="#profile">بيانات الطالبة</a></li>
+            <li><a href="#intro">المقدمة</a></li>
+            <li><a href="#content">المحتوى</a></li>
+            <li><a href="#conclusion">الخاتمة</a></li>
+        </ul>
+    </nav>
+
+    <!-- رأس الصفحة -->
+    <header class="page-header">
+        <h1>صفحة بحثية متكاملة</h1>
+        <p class="subtitle">إعداد الطالبة: <strong>سلمي محمود محمد طعيمه</strong></p>
+        <button id="welcomeBtn" class="welcome-btn">اضغط لعرض رسالة الترحيب</button>
+        <p id="welcomeMsg" class="welcome-text"></p>
+    </header>
+
+    <!-- بيانات الطالبة -->
+    <section id="profile" class="section">
+        <h2>بطاقة الطالبة</h2>
+        <div class="profile">
+            <div class="info-card">
+                <div class="title">الاسم</div>
+                <div class="value">سلمي محمود محمد طعيمه</div>
+            </div>
+            <div class="info-card">
+                <div class="title">الفرقة</div>
+                <div class="value">الثانية</div>
+            </div>
+            <div class="info-card">
+                <div class="title">رقم السكشن</div>
+                <div class="value">175</div>
+            </div>
+            <div class="info-card">
+                <div class="title">الكود الأكاديمي</div>
+                <div class="value">2501267</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المقدمة -->
+    <section id="intro" class="section">
+        <h2>المقدمة</h2>
+        <p>
+            يُعد البحث العلمي ركيزة أساسية من ركائز التقدم والنهضة في المجتمعات الحديثة،
+            فهو الأداة التي يعتمد عليها الباحث في فهم الظواهر وتحليلها وصولاً إلى نتائج
+            دقيقة قابلة للتطبيق. وتأتي أهمية هذا البحث في تناول موضوع حيوي يمس احتياجات
+            المجتمع ويسهم في إثراء المعرفة الإنسانية.
+        </p>
+    </section>
+
+    <!-- المحتوى -->
+    <section id="content" class="section">
+        <h2>محتوى البحث</h2>
+        <div class="topics">
+            <div class="topic-box">
+                <h3>أهداف البحث</h3>
+                <p>توضيح أهمية الموضوع وتحديد الأبعاد المختلفة المرتبطة به بشكل علمي ومنظم.</p>
+            </div>
+            <div class="topic-box">
+                <h3>المنهجية</h3>
+                <p>الاعتماد على المنهج الوصفي التحليلي في جمع البيانات وتحليل النتائج.</p>
+            </div>
+            <div class="topic-box">
+                <h3>أهم النتائج</h3>
+                <p>التوصل إلى نتائج تدعم الفرضيات المطروحة وتفتح المجال لدراسات مستقبلية.</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 30px; color: #6b4226;">جدول ملخص البحث</h3>
+        <table class="info-table">
+            <thead>
+                <tr>
+                    <th>العنصر</th>
+                    <th>الوصف</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>الموضوع</td><td>أثر التكنولوجيا على التعليم</td></tr>
+                <tr><td>الفئة المستهدفة</td><td>الطلاب والمعلمون</td></tr>
+                <tr><td>أداة الدراسة</td><td>الاستبانة الإلكترونية</td></tr>
+                <tr><td>نوع البحث</td><td>بحث وصفي تحليلي</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- الخاتمة -->
+    <section id="conclusion" class="section">
+        <h2>الخاتمة</h2>
+        <p>
+            في ختام هذا البحث، يمكن القول إن الموضوع المطروح يحظى بأهمية بالغة تستدعي
+            المزيد من الدراسات المستقبلية لتغطية الجوانب التي لم يتم التطرق إليها بعد،
+            ويوصي الباحث بضرورة تعزيز الوعي بأهمية هذا المجال في مختلف المؤسسات.
+        </p>
+        <button id="themeBtn" class="theme-btn">تغيير لون الخلفية</button>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="page-footer">
+        سلمي محمود محمد طعيمه - الفرقة الثانية - السكشن 175 - الكود 2501267
+    </footer>
+
+    <!-- ====== JavaScript ====== -->
+    <script>
+        // زر رسالة الترحيب
+        var welcomeBtn = document.getElementById("welcomeBtn");
+        var welcomeMsg = document.getElementById("welcomeMsg");
+
+        welcomeBtn.addEventListener("click", function () {
+            var hour = new Date().getHours();
+            var greeting;
+
+            if (hour < 12) {
+                greeting = "صباح الخير";
+            } else {
+                greeting = "مساء الخير";
+            }
+
+            welcomeMsg.textContent =
+                greeting + "! أهلاً بك في الصفحة البحثية للطالبة سلمي محمود محمد طعيمه (السكشن 175)";
+        });
+
+        // زر تغيير لون الخلفية
+        var themeBtn = document.getElementById("themeBtn");
+
+        themeBtn.addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
+
+            if (document.body.classList.contains("dark-mode")) {
+                themeBtn.textContent = "العودة للوضع النهاري";
+            } else {
+                themeBtn.textContent = "تغيير لون الخلفية";
+            }
+        });
+    </script>
+</body>
+</html>
